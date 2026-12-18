@@ -213,6 +213,7 @@ export default function GiftEditor({templates,ownerName,initialGift}:Props) {
         {published&&savedSlug&&<div className="published-link-box">
           <input aria-label="Link website pelanggan" readOnly value={origin+'/'+savedSlug} onFocus={e=>e.target.select()} />
           <button type="button" onClick={copyGiftLink}>{copied?'Tersalin!':'Salin Link'}</button>
+          <a href={'/admin/qr?slug='+encodeURIComponent(savedSlug)} target="_blank" rel="noopener noreferrer">Buat QR</a>
           <a href={'/'+savedSlug} target="_blank" rel="noopener noreferrer">Buka Website</a>
         </div>}
       </div>}

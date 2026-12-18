@@ -33,6 +33,7 @@ export default async function AdminDashboard() {
           <a href="/admin" className="active">Dashboard</a>
           <a href="/admin/editor">+ Tambah Pesanan</a>
           <a href="/admin/orders">Daftar Pesanan</a>
+          <a href="/admin/qr">QR Generator</a>
           <a href="/#katalog">Lihat Katalog</a>
           <a href="/">Lihat Website</a>
         </nav>
