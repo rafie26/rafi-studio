@@ -24,6 +24,7 @@ export const giftLimits = {
   momentLetter: 600,
   songTitle: 60,
   youtubeId: 11,
+  videoUrl: 2048,
   confessPhotos: 4,
   anniversaryPhotos: 8
 } as const;
@@ -60,6 +61,60 @@ export function extractYoutubeId(value: unknown): string {
   }
 }
 
+export type VideoSource = {
+  type: 'youtube' | 'drive' | 'vimeo' | 'video' | 'external';
+  url: string;
+  embed: string;
+  id: string;
+};
+
+export function resolveVideoSource(value:unknown):VideoSource|null {
+  if(typeof value!=='string')return null;
+  const input=value.trim();
+  if(!input||input.length>giftLimits.videoUrl)return null;
+  if(/^[a-zA-Z0-9_-]{11}$/.test(input)){
+    return {type:'youtube',id:input,url:'https://www.youtube.com/watch?v='+input,embed:'https://www.youtube-nocookie.com/embed/'+input};
+  }
+  try{
+    const url=new URL(input);
+    if(!['https:','http:'].includes(url.protocol)||url.username||url.password)return null;
+    const host=url.hostname.toLowerCase().replace(/^www\./,'');
+    const parts=url.pathname.split('/').filter(Boolean);
+    const external:VideoSource={type:'external',url:url.href,embed:'',id:''};
+    if(['youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com','youtu.be'].includes(host)){
+      const id=host==='youtu.be'?parts[0]:url.searchParams.get('v')||(['embed','shorts','live','v'].includes(parts[0])?parts[1]:'');
+      if(id&&/^[a-zA-Z0-9_-]{11}$/.test(id))return {type:'youtube',id,url:url.href,embed:'https://www.youtube-nocookie.com/embed/'+id};
+      return external;
+    }
+    if(host==='drive.google.com'){
+      const match=url.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      const id=match?.[1]||url.searchParams.get('id')||'';
+      if(/^[a-zA-Z0-9_-]{10,200}$/.test(id)){
+        const embed=new URL('https://drive.google.com/file/d/'+id+'/preview');
+        const resourceKey=url.searchParams.get('resourcekey');
+        if(resourceKey)embed.searchParams.set('resourcekey',resourceKey);
+        return {type:'drive',id,url:url.href,embed:embed.href};
+      }
+      return external;
+    }
+    if(host==='vimeo.com'||host==='player.vimeo.com'){
+      const index=parts.findIndex(part=>/^[0-9]+$/.test(part));
+      if(index>=0){
+        const id=parts[index];
+        const embed=new URL('https://player.vimeo.com/video/'+id);
+        const hash=url.searchParams.get('h')||parts[index+1]||'';
+        if(/^[a-zA-Z0-9]+$/.test(hash))embed.searchParams.set('h',hash);
+        return {type:'vimeo',id,url:url.href,embed:embed.href};
+      }
+      return external;
+    }
+    if(url.protocol==='https:'&&/\.(mp4|webm|ogv|m4v)$/i.test(url.pathname)){
+      return {type:'video',id:'',url:url.href,embed:url.href};
+    }
+    return external;
+  }catch{return null;}
+}
+
 export function buildGiftConfig(template: GiftTemplate, gift: GiftData) {
   const c = gift.content || {};
   const photos = Array.isArray(gift.photos) ? gift.photos.map(mediaUrl).filter(Boolean) : [];
@@ -93,7 +148,8 @@ export function buildGiftConfig(template: GiftTemplate, gift: GiftData) {
     photos: photos.slice(0,giftLimits.anniversaryPhotos),
     songPhotos: photos.slice(0,3),
     music: mediaUrl(gift.music_url),
-    youtubeId: extractYoutubeId(c.youtubeId),
+    youtubeId: extractYoutubeId(c.videoUrl ?? c.youtubeId),
+    videoSource: resolveVideoSource(c.videoUrl ?? c.youtubeId),
     songTitle: field(c.songTitle,giftLimits.songTitle),
     letter,
     momentLetter: field(c.momentLetter,giftLimits.momentLetter) || letter

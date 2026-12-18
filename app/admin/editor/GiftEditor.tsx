@@ -23,7 +23,7 @@ type InitialGift = {
   slug:string;
   sender:string;
   recipient:string;
-  content:Partial<typeof defaults> & {catatan?:string[][]};
+  content:Partial<typeof defaults> & {catatan?:string[][];youtubeId?:string};
   photos:string[];
   music:string;
   date:string;
@@ -47,7 +47,7 @@ const defaults = {
   letter: 'Selamat anniversary, sayang. Terima kasih sudah hadir dalam hidupku dan menjadi bagian dari setiap cerita indahku.',
   momentLetter: 'Setiap detik bersamamu adalah kenangan yang sangat berharga. Semoga kita terus tumbuh bersama.',
   songTitle: 'Our Favorite Song',
-  youtubeId: ''
+  videoUrl: ''
 };
 
 function Field({label,value,onChange,max,multiline=false,placeholder='',type='text'}:{label:string;value:string;onChange:(value:string)=>void;max:number;multiline?:boolean;placeholder?:string;type?:string}) {
@@ -72,7 +72,7 @@ export default function GiftEditor({templates,ownerName,initialGift}:Props) {
     const values={...defaults};
     if(initialGift){
       for(const key of Object.keys(defaults) as (keyof typeof defaults)[]){
-        const value=initialGift.content[key];
+        const value=key==='videoUrl'?(initialGift.content.videoUrl??initialGift.content.youtubeId):initialGift.content[key];
         values[key]=typeof value==='string'?value:'';
       }
     }
@@ -130,7 +130,7 @@ export default function GiftEditor({templates,ownerName,initialGift}:Props) {
       const gift:GiftData={
         sender_name:sender.trim(),
         recipient_name:recipient.trim(),
-        content:confess?{pembuka:content.pembuka,kenangan:content.kenangan,pengakuan:content.pengakuan,pertanyaan:content.pertanyaan,diterima:content.diterima,ditolak:content.ditolak,catatan:notes}:{letter:content.letter,momentLetter:content.momentLetter,songTitle:content.songTitle,youtubeId:content.youtubeId},
+        content:confess?{pembuka:content.pembuka,kenangan:content.kenangan,pengakuan:content.pengakuan,pertanyaan:content.pertanyaan,diterima:content.diterima,ditolak:content.ditolak,catatan:notes}:{letter:content.letter,momentLetter:content.momentLetter,songTitle:content.songTitle,videoUrl:content.videoUrl.trim()},
         photos:photos.filter(Boolean).slice(0,maxPhotos),
         music_url:confess?null:music||null,
         anniversary_date:confess?null:date||null
@@ -172,7 +172,7 @@ export default function GiftEditor({templates,ownerName,initialGift}:Props) {
       const gift:GiftData={
         sender_name:sender||'Seseorang',
         recipient_name:recipient||'Kamu',
-        content:confess?{pembuka:content.pembuka,kenangan:content.kenangan,pengakuan:content.pengakuan,pertanyaan:content.pertanyaan,diterima:content.diterima,ditolak:content.ditolak,catatan:notes}:{letter:content.letter,momentLetter:content.momentLetter,songTitle:content.songTitle,youtubeId:content.youtubeId},
+        content:confess?{pembuka:content.pembuka,kenangan:content.kenangan,pengakuan:content.pengakuan,pertanyaan:content.pertanyaan,diterima:content.diterima,ditolak:content.ditolak,catatan:notes}:{letter:content.letter,momentLetter:content.momentLetter,songTitle:content.songTitle,videoUrl:content.videoUrl.trim()},
         photos:photos.filter(Boolean).slice(0,maxPhotos),
         music_url:confess?null:music||null,
         anniversary_date:confess?null:date||null
@@ -269,7 +269,8 @@ export default function GiftEditor({templates,ownerName,initialGift}:Props) {
               <Field label="Surat Anniversary" value={content.letter} onChange={v=>updateContent('letter',v)} max={giftLimits.letter} multiline />
               <Field label="Pesan Moment" value={content.momentLetter} onChange={v=>updateContent('momentLetter',v)} max={giftLimits.momentLetter} multiline />
               <Field label="Judul lagu" value={content.songTitle} onChange={v=>updateContent('songTitle',v)} max={giftLimits.songTitle} />
-              <Field label="Link YouTube" value={content.youtubeId} onChange={v=>updateContent('youtubeId',v)} max={500} placeholder="Link video YouTube" />
+              <Field label="Link Video" value={content.videoUrl} onChange={v=>updateContent('videoUrl',v)} max={giftLimits.videoUrl} placeholder="Tempel link video di sini" />
+              <p style={{fontSize:12,color:'#657c9b',lineHeight:1.6,margin:'-6px 0 16px'}}>Mendukung YouTube, Google Drive, Vimeo, MP4, dan WebM. Link lainnya akan ditampilkan sebagai tombol Tonton Video.</p>
 
             </>}
           </section>
@@ -298,7 +299,7 @@ export default function GiftEditor({templates,ownerName,initialGift}:Props) {
             <div className={'preview-stage '+device}>
               {loading&&<div className="preview-loading" role="status">Memperbarui preview...</div>}
               {error&&<div className="preview-error" role="alert">{error}</div>}
-              {html&&!error&&<iframe key={template+'-'+refresh} title="Preview website pelanggan" srcDoc={html} sandbox="allow-scripts allow-downloads" allow="autoplay; encrypted-media; fullscreen" />}
+              {html&&!error&&<iframe key={template+'-'+refresh} title="Preview website pelanggan" srcDoc={html} sandbox="allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox" allow="autoplay; encrypted-media; fullscreen" />}
             </div>
             <div className="preview-bottom">
               <button type="button" onClick={()=>setRefresh(v=>v+1)}>Ulangi Preview</button>

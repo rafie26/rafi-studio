@@ -3,7 +3,23 @@
 #music>.eyebrow,#music>h2,#music>.vinyl-image,#music>.song-title,#music>audio,#music>#musicHint,#music>.back{display:none}
 .song-stage{position:relative;width:min(94vw,1350px,165dvh);aspect-ratio:16/9;container-type:inline-size}
 .song-video{position:absolute;left:1%;top:5%;width:55%;aspect-ratio:16/9;background:#110c0c;box-shadow:0 12px 28px #0006;overflow:hidden}
-.song-video iframe{width:100%;height:100%;border:0;display:block}
+.song-video iframe,.song-video video{width:100%;height:100%;border:0;display:block;background:#10090b}
+.song-video video{object-fit:contain;outline:none}
+.song-video video:focus-visible{outline:2px solid #e7c58c;outline-offset:-3px}
+.song-video{z-index:4}
+.song-video .song-video-placeholder{padding:5%;justify-items:center;align-content:center;gap:clamp(6px,1.1cqw,18px);background:radial-gradient(ellipse at 50% 35%,#722634 0%,#42151e 48%,#180b10 100%);border:1px solid #d4ad7045;box-shadow:inset 0 0 45px #10030890}
+.song-video .song-video-placeholder strong{font-family:'Pinyon Script',cursive;color:#fff1d5;font-weight:400;font-size:clamp(25px,4.5cqw,68px);line-height:1.1;max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.song-video .song-video-placeholder span{font-family:'Cormorant Garamond',Georgia,serif;color:#e9d4b5;font-size:clamp(13px,1.65cqw,24px);line-height:1.3;overflow-wrap:anywhere;max-width:100%}
+.song-external-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;border-radius:40px;transition:background .25s,box-shadow .25s,scale .25s;cursor:pointer;pointer-events:auto}
+.song-video-placeholder .song-external-link{background:linear-gradient(135deg,#fff6e1,#ead0a1);border:1px solid #e9c48b;color:#631522;padding:clamp(8px,1cqw,15px) clamp(18px,2.6cqw,40px);font-size:clamp(15px,1.8cqw,26px);box-shadow:0 5px 18px #0004;margin-top:4px}
+.song-video-placeholder .song-external-link:before{content:'';width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor}
+.song-external-link:hover{scale:1.04;box-shadow:0 4px 20px #f7d69b50}
+.song-external-link:active{scale:.97}
+.song-external-link:focus-visible{outline:2px solid #ffedc6;outline-offset:4px}
+.song-open-original{position:absolute;left:28.5%;top:61%;translate:-50% 0;z-index:8;white-space:nowrap;background:#350b13ed;color:#ffeed0;border:1px solid #d5af7866;padding:6px 15px;font-size:clamp(12px,1.35cqw,19px);box-shadow:0 4px 12px #0003}
+.song-open-original:hover{background:#641d2a}
+@media(max-width:600px){.song-open-original{left:50%;top:34.5%;padding:5px 15px;font-size:13px}.song-video .song-video-placeholder strong{font-size:clamp(25px,8cqw,40px)}.song-video .song-video-placeholder span{font-size:clamp(13px,3.5cqw,17px)}.song-video-placeholder .song-external-link{padding:9px 20px;font-size:16px}.song-video .song-video-placeholder{gap:8px;padding:4%}}
+@media(prefers-reduced-motion:reduce){.song-external-link{transition:none!important}}
 .song-video-placeholder{position:absolute;inset:0;display:grid;place-content:center;gap:12px;color:#fff8e9;text-align:center;background:radial-gradient(ellipse,#65202b,#150b0e)}
 .song-video-placeholder strong{font-size:3.4cqw;font-weight:500}
 .song-video-placeholder span{font-size:1.8cqw}

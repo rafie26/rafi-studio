@@ -3,7 +3,7 @@
 import { requireOwner } from '../../supabase-server';
 import { renderGiftHtml } from '../../gift-renderer';
 import { resolveGiftMedia, validGiftMedia } from '../../gift-media';
-import { giftLimits, extractYoutubeId, type GiftData, type GiftTemplate } from '../../gift-config';
+import { giftLimits, resolveVideoSource, type GiftData, type GiftTemplate } from '../../gift-config';
 
 export async function previewGift(template: GiftTemplate, gift: GiftData) {
   const { supabase, profile } = await requireOwner();
@@ -52,8 +52,12 @@ export async function previewGift(template: GiftTemplate, gift: GiftData) {
       ['Surat moment', content.momentLetter, giftLimits.momentLetter],
       ['Judul lagu', content.songTitle, giftLimits.songTitle]
     );
-    if (content.youtubeId && !extractYoutubeId(content.youtubeId)) {
-      return { error: 'Link YouTube tidak valid.', html: '' };
+    const videoInput = content.videoUrl ?? content.youtubeId;
+    if (videoInput !== undefined && videoInput !== null && typeof videoInput !== 'string') {
+      return { error: 'Format link video tidak valid.', html: '' };
+    }
+    if (typeof videoInput === 'string' && videoInput.trim() && !resolveVideoSource(videoInput)) {
+      return { error: 'Masukkan link video HTTP atau HTTPS yang valid, maksimal 2048 karakter.', html: '' };
     }
   }
 
