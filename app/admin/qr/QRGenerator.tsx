@@ -24,10 +24,10 @@ function random(x:number,y:number){
 
 const decoration=Array.from({length:40*40},(_,i)=>{
   const x=i%40,y=Math.floor(i/40);
-  const filled=random(x,y)>.63||((x+y)%7===0&&random(x,y)>.25);
+  const filled=y>=10&&y<35&&(x<9||x>=31||y>=27)&&random(x,y)>.72;
   if(!filled)return '';
-  const w=random(x+3,y)>.78?60:30;
-  const h=random(x,y+4)>.87?60:30;
+  const w=30;
+  const h=30;
   return `M${x*30} ${y*30}h${w}v${h}h-${w}Z`;
 }).join('');
 
@@ -103,7 +103,7 @@ export default function QRGenerator({gifts}:{gifts:Gift[]}){
     finally{if(source)URL.revokeObjectURL(source);setBusy(false);}
   }
 
-  const qrSize=shape==='heart'?552:1080;
+  const qrSize=shape==='heart'?600:1080;
   const previewValue=target||origin||'https://example.com';
 
   return <div className="qr-layout">
@@ -151,11 +151,23 @@ export default function QRGenerator({gifts}:{gifts:Gift[]}){
             <g clipPath={'url(#'+clipId+')'}>
               <path d={heart} fill={paper}/>
               <path d={decoration} fill={ink} shapeRendering="crispEdges"/>
-              <path d="M72 289H296V111M115 347H350V92M1128 289H904V111M1085 347H850V92M45 440H240V515H90M1155 440H960V515H1110" fill="none" stroke={ink} strokeWidth="28"/>
-              <path d="M160 590H300V665H230M1040 590H900V665H970M455 893H520V960H588M745 893H680V960H612" fill="none" stroke={ink} strokeWidth="24"/>
+              <g fill={ink} shapeRendering="crispEdges">
+                <path d="M0 0H210V195H0Z M0 240H255V0H300V285H0Z"/>
+                <path d="M1200 0H990V195H1200Z M1200 240H945V0H900V285H1200Z"/>
+                <path d="M345 0H390V105H435V150H480V195H345Z M480 105H525V150H480Z M525 150H570V195H525Z"/>
+                <path d="M810 0H855V195H810Z M720 105H765V195H720Z M765 60H810V105H765Z M630 150H675V195H630Z"/>
+                <path d="M135 330H300V375H210V420H255V465H300V510H210V555H135Z"/>
+                <path d="M900 330H1080V375H1035V420H990V465H900Z M945 510H1035V555H990V600H900V555H945Z"/>
+                <path d="M30 330H75V375H30Z M75 375H120V420H75Z M30 420H75V465H30Z M75 465H120V510H75Z M120 510H165V555H120Z"/>
+                <path d="M1125 330H1170V375H1125Z M1080 420H1125V465H1080Z M1035 465H1080V510H1035Z M1080 555H1170V600H1080Z"/>
+                <path d="M90 600H210V645H90Z M210 555H255V600H210Z M255 600H300V645H255Z M210 645H255V690H210Z M255 690H300V735H255Z M210 735H255V780H210Z"/>
+                <path d="M900 645H1035V690H900Z M990 690H1080V735H990Z M900 735H945V780H900Z"/>
+                <path d="M390 855H480V900H525V945H480V990H435V900H390Z M525 855H570V900H525Z M615 855H705V900H750V945H660V900H615Z M750 855H795V900H750Z"/>
+                <path d="M525 945H615V990H525Z M615 990H660V1035H615Z M570 1035H615V1080H570Z M660 945H705V990H660Z"/>
+              </g>
             </g>
           </>}
-          <g transform={shape==='heart'?'translate(324 244)':'translate(60 60)'}>
+          <g transform={shape==='heart'?'translate(300 212)':'translate(60 60)'}>
             <QRCodeSVG value={previewValue} size={qrSize} level="H" marginSize={4} fgColor={ink} bgColor={paper}/>
           </g>
         </svg>
