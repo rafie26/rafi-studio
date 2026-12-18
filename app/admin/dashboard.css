@@ -1,0 +1,53 @@
+.admin-shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100dvh;background:#f5f8fc;color:#192f51;font-family:Poppins,Arial,sans-serif}
+.admin-sidebar{background:#fff;border-right:1px solid #e8edf5;padding:35px 22px;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;overflow-y:auto}
+.admin-logo{font-size:26px;font-weight:800;letter-spacing:-1.3px;color:#17345f;padding:0 12px;text-decoration:none}
+.admin-logo span{color:#4b83df}
+.admin-nav{display:flex;flex-direction:column;gap:7px;margin-top:46px;margin-bottom:35px}
+.admin-nav a{display:flex;align-items:center;padding:14px 17px;border-radius:11px;color:#61748d;font-size:14px;font-weight:500;transition:background .2s,color .2s}
+.admin-nav a:hover{background:#f4f7fc;color:#3168b6}
+.admin-nav a.active{background:#eaf2ff;color:#2862bc;font-weight:600}
+.admin-account{margin-top:auto;display:flex;align-items:center;gap:12px;border-top:1px solid #e8edf5;padding:24px 8px 18px;overflow-wrap:anywhere}
+.admin-avatar{width:42px;height:42px;display:grid;place-items:center;background:#dceaff;color:#3168b6;font-weight:700;border-radius:50%;flex-shrink:0}
+.admin-account strong{display:block;font-size:14px;font-weight:600}
+.admin-account small{display:block;font-size:12px;color:#7d8da5;margin-top:3px}
+.admin-logout{width:100%;background:#fff;border:1px solid #e6eaf2;border-radius:10px;padding:11px;font-size:13px;font-weight:500;color:#b94c55;transition:.2s}
+.admin-logout:hover{background:#fff1f2;border-color:#f4ced1}
+.admin-content{padding:42px clamp(24px,4vw,65px);min-width:0;width:100%;max-width:1600px;margin-inline:auto}
+.admin-header{display:flex;align-items:center;justify-content:space-between;background:transparent;backdrop-filter:none;gap:20px;margin-bottom:35px;position:relative;z-index:auto}
+.admin-header h1{font-size:30px;line-height:1.3;letter-spacing:-1px;font-weight:700;margin:0 0 7px;color:#172f52}
+.admin-header p{font-size:14px;color:#697d99;margin:0}
+.admin-refresh{border:1px solid #dce6f5;background:#fff;color:#3168b6;padding:11px 18px;border-radius:11px;font-size:13px;font-weight:500;transition:.2s;white-space:nowrap}
+.admin-refresh:hover{background:#eaf2ff;border-color:#bad2f8}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:30px}
+.admin-stat{background:#fff;border:1px solid #e7edf5;border-radius:18px;padding:25px 22px;display:flex;flex-direction:column;gap:15px;box-shadow:0 4px 12px #1e417604;transition:transform .25s,box-shadow .25s;min-width:0}
+.admin-stat:hover{transform:translateY(-3px);box-shadow:0 9px 22px #1e41760c}
+.admin-stat span{font-size:13px;font-weight:500;color:#687b97}
+.admin-stat strong{font-size:clamp(20px,2vw,29px);font-weight:700;letter-spacing:-.8px;line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.admin-stat:nth-child(2){background:linear-gradient(135deg,#3168b6,#477fce);border-color:transparent;box-shadow:0 8px 20px #3168b620}
+.admin-stat:nth-child(2) span{color:#e7f0ff}
+.admin-stat:nth-child(2) strong{color:#fff}
+.admin-panel{background:#fff;border:1px solid #e7edf5;border-radius:20px;padding:28px;box-shadow:0 4px 12px #1e417604;overflow:hidden}
+.admin-panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.admin-panel-heading h2{font-size:19px;letter-spacing:-.4px;font-weight:600;margin:0}
+.admin-table-wrap{width:100%;overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:13px}
+.admin-table th{padding:15px 18px;background:#f5f8fc;color:#647995;font-size:12px;font-weight:500}
+.admin-table th:first-child{border-radius:10px 0 0 10px}
+.admin-table th:last-child{border-radius:0 10px 10px 0}
+.admin-table td{padding:19px 18px;border-bottom:1px solid #edf1f7;color:#344a6a}
+.admin-table tbody tr:last-child td{border-bottom:0}
+.admin-table tbody tr:hover{background:#f9fbff}
+.payment-status{display:inline-block;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:600}
+.payment-status.paid{background:#e3f8ef;color:#14764d}
+.payment-status.pending{background:#fff3dc;color:#95600d}
+.payment-status.cancelled{background:#ffe9eb;color:#ac3648}
+.admin-empty{display:flex;align-items:center;flex-direction:column;text-align:center;padding:48px 15px 65px}
+.admin-empty img{width:145px;height:auto;object-fit:contain;margin-bottom:23px;filter:drop-shadow(0 8px 10px #3168b61a);animation:adminFloat 5s ease-in-out infinite}
+.admin-empty h3{font-size:17px;font-weight:600;color:#26446c;margin:0 0 8px}
+.admin-empty p{font-size:13px;color:#7588a3;margin:0}
+.admin-content [role=alert]{color:#a82c45;background:#fff1f2;border-radius:10px;padding:12px 16px;font-size:13px}
+@keyframes adminFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:1150px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-shell{grid-template-columns:215px minmax(0,1fr)}}
+@media(max-width:800px){.admin-shell{display:block}.admin-sidebar{height:auto;position:relative;padding:20px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;border-right:0;border-bottom:1px solid #e7edf5}.admin-logo{font-size:23px;padding:0}.admin-nav{grid-column:1/-1;grid-row:2;flex-direction:row;margin:0;overflow-x:auto;gap:5px}.admin-nav a{padding:10px 15px;white-space:nowrap;font-size:12px}.admin-account{display:none}.admin-logout{padding:9px 15px;font-size:12px}.admin-content{padding:28px 20px}.admin-header{margin-bottom:25px}.admin-header h1{font-size:26px}.admin-header p{font-size:13px}.admin-refresh{padding:9px 13px;font-size:12px}.admin-stats{gap:13px;margin-bottom:22px}.admin-stat{padding:19px 16px;border-radius:15px;gap:10px}.admin-stat span{font-size:12px}.admin-stat strong{font-size:22px}.admin-panel{padding:20px;border-radius:16px}.admin-panel-heading h2{font-size:17px}.admin-empty{padding:35px 10px}.admin-empty img{width:115px}}
+@media(max-width:450px){.admin-content{padding:24px 15px}.admin-sidebar{padding:17px 15px}.admin-header{align-items:flex-start;gap:10px}.admin-header h1{font-size:23px}.admin-header p{font-size:12px}.admin-stat strong{font-size:19px}.admin-stat span{font-size:11px}.admin-stat{padding:16px 13px}.admin-refresh{font-size:11px}.admin-table td,.admin-table th{padding:13px}}
+@media(prefers-reduced-motion:reduce){.admin-shell *{animation:none!important;transition:none!important}}

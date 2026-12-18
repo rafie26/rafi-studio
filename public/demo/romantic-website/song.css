@@ -1,0 +1,26 @@
+/* Our Song - Vintage Music Scrapbook */
+#music{position:relative;min-height:100dvh;padding:65px 20px 30px;overflow:hidden}
+#music>.eyebrow,#music>h2,#music>.vinyl-image,#music>.song-title,#music>audio,#music>#musicHint,#music>.back{display:none}
+.song-stage{position:relative;width:min(94vw,1350px,165dvh);aspect-ratio:16/9;container-type:inline-size}
+.song-video{position:absolute;left:1%;top:5%;width:55%;aspect-ratio:16/9;background:#110c0c;box-shadow:0 12px 28px #0006;overflow:hidden}
+.song-video iframe{width:100%;height:100%;border:0;display:block}
+.song-video-placeholder{position:absolute;inset:0;display:grid;place-content:center;gap:12px;color:#fff8e9;text-align:center;background:radial-gradient(ellipse,#65202b,#150b0e)}
+.song-video-placeholder strong{font-size:3.4cqw;font-weight:500}
+.song-video-placeholder span{font-size:1.8cqw}
+.song-frame{position:absolute;aspect-ratio:1;filter:drop-shadow(0 8px 9px #0006)}
+.song-frame .song-photo{position:absolute;inset:11%;width:78%;height:78%;object-fit:cover}
+.song-frame .song-border{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.song-frame-one{left:59%;top:3%;width:19%;rotate:-2deg}
+.song-frame-two{right:1%;top:16%;width:19%;rotate:3deg}
+.song-frame-three{left:63%;top:40%;width:15%;rotate:-3deg}
+.song-radio{position:absolute;left:0;bottom:0;width:24%;rotate:-4deg;filter:drop-shadow(0 8px 10px #0006)}
+.song-tv{position:absolute;left:29%;bottom:0;width:23%;rotate:3deg;filter:drop-shadow(0 8px 10px #0006)}
+.song-neon{position:absolute;right:0;bottom:-3%;width:45%;pointer-events:none}
+.song-back{position:absolute;right:24px;top:18px;padding:9px 25px;border:1px solid #d9b976;border-radius:30px;background:#fff4de;color:#65030b;font-size:22px;z-index:10}
+#music.active .song-stage>*{animation:songRise 1.2s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--delay,0s)}
+.song-frame-one{--delay:.15s}.song-frame-two{--delay:.3s}.song-frame-three{--delay:.45s}.song-radio{--delay:.6s}.song-tv{--delay:.75s}.song-neon{--delay:.9s}
+#music.active .song-radio,#music.active .song-tv,#music.active .song-neon{animation:songRise 1.2s cubic-bezier(.22,1,.36,1) both,songFloat 5s ease-in-out infinite;animation-delay:var(--delay),calc(var(--delay) + 1.2s)}
+@keyframes songRise{from{opacity:0;translate:0 55px}to{opacity:1;translate:0 0}}
+@keyframes songFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:600px){.song-stage{width:92vw;aspect-ratio:3/5}.song-video{left:0;top:0;width:100%}.song-frame-one{left:0;top:39%;width:32%}.song-frame-two{right:0;top:43%;width:32%}.song-frame-three{left:35%;top:46%;width:28%}.song-radio{left:0;bottom:5%;width:39%}.song-tv{left:40%;bottom:5%;width:34%}.song-neon{right:0;bottom:-4%;width:65%}.song-video-placeholder strong{font-size:6cqw}.song-video-placeholder span{font-size:4cqw}}
+@media(prefers-reduced-motion:reduce){#music.active .song-stage>*{animation:none!important}}

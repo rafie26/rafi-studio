@@ -1,0 +1,2461 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>A Gift For You</title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Cormorant+Garamond:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        /* =====================================
+           GLOBAL STYLE
+        ===================================== */
+
+        :root {
+            --cream: #fff8e9;
+            --gold: #c9a45c;
+            --wine: #65030b;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--cream);
+
+            background: linear-gradient(
+                100deg,
+                #21090f 0%,
+                #41070c 30%,
+                #650305 70%,
+                #800000 100%
+            );
+
+            overflow-x: hidden;
+
+        }
+
+        main {
+            width: 100%;
+            min-height: 100dvh;
+            margin: 0;
+            padding: 0;
+        }
+
+        img {
+            max-width: 100%;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            color: inherit;
+            transition: 0.3s ease;
+        }
+
+        button:focus-visible {
+            outline: 2px solid var(--cream);
+            outline-offset: 5px;
+        }
+
+        h1,
+        h2,
+        p {
+            margin: 0;
+        }
+
+        h2 {
+            font-family: 'Pinyon Script', cursive;
+            font-weight: 400;
+            font-size: clamp(45px, 7vw, 100px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+
+        /* =====================================
+           PAGE SYSTEM
+        ===================================== */
+
+        .page {
+
+            display: none;
+
+            width: 100%;
+            min-height: 100dvh;
+
+            position: relative;
+            padding: 25px;
+
+            text-align: center;
+
+            border: none;
+            box-shadow: none;
+            background: transparent;
+
+        }
+
+        .page.active {
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            animation: pageAppear 0.8s ease both;
+
+        }
+
+        @keyframes pageAppear {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+
+        /* =====================================
+           PAGE 1 - OPENING
+        ===================================== */
+
+        #opening {
+
+            height: 100dvh;
+            min-height: 100dvh;
+
+            overflow: hidden;
+            padding: 20px;
+
+        }
+
+        .opening-title {
+
+            font-family: 'Pinyon Script', cursive;
+
+            font-size: min(11vw, 20dvh, 180px);
+
+            font-weight: 400;
+            line-height: 1.2;
+
+            color: var(--cream);
+
+            margin-bottom: 3dvh;
+
+            white-space: nowrap;
+
+            animation: titleAppear 1.2s ease both;
+
+        }
+
+
+        /* ENVELOPE */
+
+        .envelope {
+
+            display: block;
+
+            width: min(36vw, 58dvh, 550px);
+
+            flex-shrink: 0;
+
+            background: transparent;
+            border: none;
+
+            margin: 0;
+            padding: 0;
+
+            animation: envelopeAppear 1.3s ease both;
+
+            transition: transform 0.4s ease;
+
+        }
+
+        .envelope img {
+
+            width: 100%;
+            height: auto;
+
+            max-height: 48dvh;
+
+            display: block;
+
+            object-fit: contain;
+
+            filter: drop-shadow(
+                0 10px 20px #00000040
+            );
+
+            transition: transform 0.35s ease;
+
+        }
+
+        .envelope:hover img {
+            transform: scale(1.045);
+        }
+
+        .envelope:active img {
+            transform: scale(0.96);
+        }
+
+        .envelope.opening-out {
+            animation: envelopeExit 0.65s ease forwards;
+            pointer-events: none;
+        }
+
+
+        /* TAP TO LANJUT */
+
+        .opening-subtitle {
+
+            font-family: 'Great Vibes', cursive;
+
+            font-size: clamp(28px, 3.5vw, 55px);
+
+            color: var(--cream);
+
+            border: none;
+            background: transparent;
+
+            padding: 0;
+            margin-top: 3dvh;
+
+            animation: titleAppear 1.6s ease both;
+
+        }
+
+        .opening-subtitle:hover {
+            opacity: 0.8;
+        }
+
+
+        /* OPENING ANIMATIONS */
+
+        @keyframes titleAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @keyframes envelopeAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+        @keyframes envelopeExit {
+
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            40% {
+                opacity: 1;
+                transform: scale(1.07);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.2);
+            }
+
+        }
+
+
+        /* =====================================
+           PAGE 2 - ANNIVERSARY
+        ===================================== */
+
+        #anniversary {
+
+            height: 100dvh;
+            min-height: 100dvh;
+
+            padding: 12px 15px;
+
+            overflow: hidden;
+
+        }
+
+        .anniv-stage {
+
+            position: relative;
+
+            width: min(96vw, 150dvh, 1250px);
+
+            aspect-ratio: 16 / 9;
+
+            flex-shrink: 0;
+
+            container-type: inline-size;
+
+        }
+
+
+        /* =====================================
+           CENTER ENVELOPE
+        ===================================== */
+
+        .anniv-envelope {
+
+            position: absolute;
+
+            left: 50%;
+            top: 46%;
+
+            transform: translate(-50%, -50%);
+
+            width: 43%;
+            height: 66%;
+
+            z-index: 2;
+
+            filter: drop-shadow(
+                0 8px 12px #00000030
+            );
+
+        }
+
+        .envelope-back {
+
+            position: absolute;
+
+            inset: 0;
+
+            background: #d3bc99;
+
+            clip-path: polygon(
+                0% 36%,
+                46% 0%,
+                54% 0%,
+                100% 36%,
+                100% 100%,
+                0% 100%
+            );
+
+            border-radius: 4px;
+
+        }
+
+        .envelope-front {
+
+            position: absolute;
+
+            left: 0;
+            bottom: 0;
+
+            width: 100%;
+            height: 70%;
+
+            background: linear-gradient(
+                135deg,
+                #e5d2b5,
+                #c8af8e
+            );
+
+            clip-path: polygon(
+                0 0,
+                50% 45%,
+                100% 0,
+                100% 100%,
+                0 100%
+            );
+
+            z-index: 4;
+
+        }
+
+        .envelope-seal {
+
+            position: absolute;
+
+            left: 50%;
+            bottom: 13%;
+
+            width: 17%;
+
+            aspect-ratio: 1;
+
+            transform: translateX(-50%);
+
+            z-index: 5;
+
+        }
+
+
+        /* =====================================
+           ANNIVERSARY LETTER
+        ===================================== */
+
+        .anniv-note {
+
+            position: absolute;
+
+            left: 50%;
+            top: 13%;
+
+            transform: translateX(-50%);
+
+            width: 37%;
+            height: 49%;
+
+            background: linear-gradient(
+                145deg,
+                #ffffff,
+                #f3eaea
+            );
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            z-index: 3;
+
+            padding: 3% 1%;
+
+            clip-path: polygon(
+                3% 4%,
+                14% 3%,
+                29% 1%,
+                45% 2%,
+                57% 0%,
+                74% 4%,
+                91% 2%,
+                99% 9%,
+                97% 48%,
+                100% 73%,
+                91% 90%,
+                76% 99%,
+                49% 97%,
+                24% 100%,
+                7% 88%,
+                0% 70%,
+                2% 45%
+            );
+
+        }
+
+        .anniv-note h2 {
+
+            font-family: 'Pinyon Script', cursive;
+
+            font-size: 6.5cqw;
+
+            font-weight: 400;
+
+            line-height: 0.95;
+
+            color: #701825;
+
+            text-shadow: 2px 3px 4px #76182b35;
+
+        }
+
+        .anniv-date {
+
+            font-family: Arial, sans-serif;
+
+            font-size: 1.65cqw;
+
+            font-weight: 600;
+
+            color: #792d38;
+
+            margin-top: 8%;
+
+        }
+
+
+        /* =====================================
+           POLAROID PHOTOS
+        ===================================== */
+
+        .polaroid {
+
+            position: absolute;
+
+            background: #fffdf5;
+
+            padding: 0.9% 0.9% 3.2%;
+
+            box-shadow: 0 5px 15px #00000045;
+
+            z-index: 6;
+
+        }
+
+        .polaroid img {
+
+            width: 100%;
+
+            display: block;
+
+            object-fit: cover;
+
+            aspect-ratio: 3 / 4;
+
+            background: #c9ac9e;
+
+        }
+
+
+        /* HEART PHOTO */
+
+        .heart-photo {
+
+            position: absolute;
+
+            width: 26%;
+
+            aspect-ratio: 1;
+
+            left: 6%;
+            top: 16%;
+
+            transform: rotate(-15deg);
+
+            z-index: 5;
+
+            clip-path: url(#heartClip);
+
+        }
+
+        .heart-photo img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+        }
+
+
+        /* LEFT POLAROID */
+
+        .left-bottom {
+
+            width: 20%;
+
+            left: 9%;
+            top: 49%;
+
+            transform: rotate(-20deg);
+
+        }
+
+
+        /* RIGHT PHOTO STRIP */
+
+        .photo-strip {
+
+            position: absolute;
+
+            width: 17%;
+
+            right: 12%;
+            top: 4%;
+
+            transform: rotate(20deg);
+
+            background: #fffdf5;
+
+            padding: 1.1%;
+
+            z-index: 5;
+
+            box-shadow: 0 8px 16px #00000040;
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 0.7cqw;
+
+        }
+
+        .photo-strip img {
+
+            width: 100%;
+
+            aspect-ratio: 1 / 1;
+
+            object-fit: cover;
+
+            display: block;
+
+            background: #c9ac9e;
+
+        }
+
+
+        /* =====================================
+           ANNIVERSARY FLOWERS
+        ===================================== */
+
+        .anniv-flower {
+
+            position: absolute;
+
+            z-index: 8;
+
+            pointer-events: none;
+
+            filter: drop-shadow(
+                0 4px 6px #00000020
+            );
+
+        }
+
+        .rose-main {
+
+            width: 18%;
+
+            right: 22%;
+            top: 5%;
+
+            transform: rotate(16deg);
+
+        }
+
+        .pink-left {
+
+            width: 13%;
+
+            left: 27%;
+            top: 34%;
+
+            transform: rotate(-18deg);
+
+        }
+
+        .pink-right {
+
+            width: 9%;
+
+            right: 24%;
+            top: 44%;
+
+            transform: rotate(15deg);
+
+        }
+
+        .white-right {
+
+            width: 12%;
+
+            right: 5%;
+            top: 58%;
+
+            transform: rotate(-10deg);
+
+        }
+
+
+        /* BUTTERFLY */
+
+        .anniv-butterfly {
+
+            position: absolute;
+
+            left: 24%;
+            top: 57%;
+
+            width: 20%;
+
+            z-index: 10;
+
+            pointer-events: none;
+
+            filter: drop-shadow(
+                0 5px 8px #00000040
+            );
+
+        }
+
+        .anniv-butterfly img {
+
+            width: 100%;
+
+            animation: butterflyFloat 4s ease-in-out infinite;
+
+        }
+
+        @keyframes butterflyFloat {
+
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+
+            50% {
+                transform: translateY(-8px) rotate(3deg);
+            }
+
+        }
+
+
+        /* =====================================
+           ANNIVERSARY ANIMATIONS
+        ===================================== */
+
+        #anniversary.active .anniv-note {
+
+            animation: letterSlide 1s ease both;
+
+        }
+
+        #anniversary.active .heart-photo,
+        #anniversary.active .left-bottom {
+
+            animation: photoAppear 1s 0.3s ease both;
+
+        }
+
+        #anniversary.active .photo-strip {
+
+            animation: photoAppear 1s 0.5s ease both;
+
+        }
+
+        #anniversary.active .anniv-flower,
+        #anniversary.active .anniv-butterfly {
+
+            animation: photoAppear 1s 0.8s ease both;
+
+        }
+
+        @keyframes letterSlide {
+
+            from {
+
+                opacity: 0;
+
+                transform: translate(-50%, 40%);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translate(-50%, 0);
+
+            }
+
+        }
+
+        @keyframes photoAppear {
+
+            from {
+                opacity: 0;
+                scale: 0.85;
+            }
+
+            to {
+                opacity: 1;
+                scale: 1;
+            }
+
+        }
+
+
+        /* =====================================
+           TAP FOR SURPRISE
+        ===================================== */
+
+        .anniv-surprise-btn {
+
+            background: transparent;
+
+            border: none;
+
+            padding: 6px 15px;
+
+            margin-top: 1dvh;
+
+            font-family: Arial, sans-serif;
+
+            font-size: clamp(18px, 3vw, 42px);
+
+            font-weight: 400;
+
+            color: #fff9ec;
+
+            text-decoration: underline;
+
+            text-underline-offset: 5px;
+
+            animation: surpriseAppear 1s 1s ease both;
+
+        }
+
+        .anniv-surprise-btn:hover {
+
+            transform: scale(1.04);
+
+            text-shadow: 0 0 12px #ffffff65;
+
+        }
+
+        @keyframes surpriseAppear {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+
+        /* =====================================
+           PAGE 3 - SURPRISE MENU
+        ===================================== */
+
+        .menu-heading {
+
+            margin-bottom: 30px;
+
+        }
+
+        .eyebrow {
+
+            display: block;
+
+            font-size: 12px;
+
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+
+            color: var(--gold);
+
+            margin-bottom: 12px;
+
+        }
+
+        .surprise-grid {
+
+            width: min(90%, 1000px);
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 30px;
+
+            margin: 20px 0;
+
+        }
+
+        .object {
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            padding: 0;
+
+            border: none;
+
+            background: transparent;
+
+            color: var(--cream);
+
+            font-size: clamp(18px, 2.5vw, 28px);
+
+        }
+
+        .object img {
+
+            width: 100%;
+
+            height: clamp(110px, 23vw, 240px);
+
+            object-fit: contain;
+
+            filter: drop-shadow(
+                0 8px 12px #00000055
+            );
+
+            transition: transform 0.4s ease;
+
+        }
+
+        .object:hover img {
+
+            transform: translateY(-12px) scale(1.05);
+
+        }
+
+
+        /* =====================================
+           COMMON BUTTON
+        ===================================== */
+
+        .classic-btn {
+
+            border: 1px solid var(--gold);
+
+            background: #64101b;
+
+            color: var(--cream);
+
+            font-size: 18px;
+
+            padding: 10px 25px;
+
+            margin-top: 25px;
+
+            border-radius: 3px;
+
+        }
+
+        .classic-btn:hover {
+
+            background: #8f2033;
+
+            transform: translateY(-3px);
+
+        }
+
+        .back {
+
+            margin-top: 35px;
+
+            background: transparent;
+
+            border: none;
+
+            font-size: 22px;
+
+            text-decoration: underline;
+
+        }
+
+
+        /* =====================================
+           PAGE 4 - MEMORIES
+        ===================================== */
+
+        .gallery {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 30px;
+
+            width: min(90%, 800px);
+
+            margin: 25px auto;
+
+        }
+
+        .gallery-photo {
+
+            width: 40%;
+
+            background: #f2e6d0;
+
+            padding: 12px 12px 30px;
+
+            color: #631622;
+
+            box-shadow: 0 10px 20px #00000040;
+
+            transform: rotate(-6deg);
+
+        }
+
+        .gallery-photo:nth-child(2) {
+
+            transform: rotate(6deg);
+
+        }
+
+        .gallery-photo img {
+
+            width: 100%;
+
+            aspect-ratio: 3 / 4;
+
+            object-fit: cover;
+
+        }
+
+        .gallery-placeholder {
+
+            display: grid;
+
+            place-items: center;
+
+            background: #d3b9a3;
+
+            aspect-ratio: 3 / 4;
+
+            font-size: 45px;
+
+        }
+
+        .gallery-photo small {
+
+            display: block;
+
+            margin-top: 10px;
+
+        }
+
+
+        /* =====================================
+           PAGE 5 - OUR TIME
+        ===================================== */
+
+        .watch-image {
+
+            width: min(50vw, 260px);
+
+            margin: 20px 0;
+
+            filter: drop-shadow(
+                0 8px 15px #00000050
+            );
+
+            animation: watchSwing 5s ease-in-out infinite;
+
+        }
+
+        @keyframes watchSwing {
+
+            0%, 100% {
+                transform: rotate(-4deg);
+            }
+
+            50% {
+                transform: rotate(4deg);
+            }
+
+        }
+
+        .clock {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            justify-content: center;
+
+            gap: 22px;
+
+            margin: 25px 0;
+
+        }
+
+        .time-box {
+
+            min-width: 80px;
+
+            text-align: center;
+
+        }
+
+        .time-box strong {
+
+            display: block;
+
+            font-size: clamp(35px, 6vw, 65px);
+
+            font-weight: 500;
+
+            color: #f0d39d;
+
+            font-variant-numeric: tabular-nums;
+
+        }
+
+        .time-box span {
+
+            font-size: 14px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+        }
+
+        .romantic-text {
+
+            font-family: 'Great Vibes', cursive;
+
+            font-size: clamp(25px, 4vw, 40px);
+
+            margin-top: 15px;
+
+        }
+
+
+        /* =====================================
+           PAGE 6 - MUSIC
+        ===================================== */
+
+        .vinyl-image {
+
+            width: min(60vw, 320px);
+
+            margin: 25px 0;
+
+            filter: drop-shadow(
+                0 8px 15px #00000055
+            );
+
+        }
+
+        .vinyl-image.playing {
+
+            animation: vinylSpin 12s linear infinite;
+
+        }
+
+        @keyframes vinylSpin {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+        .song-title {
+
+            font-size: 28px;
+
+            margin-bottom: 15px;
+
+        }
+
+        audio {
+
+            width: min(85vw, 380px);
+
+            margin: 15px 0;
+
+        }
+
+        #musicHint {
+
+            opacity: 0.7;
+
+            font-size: 17px;
+
+        }
+
+
+        /* =====================================
+           PAGE 7 - GIFT
+        ===================================== */
+
+        #giftButton {
+
+            margin: 25px 0;
+
+        }
+
+        #giftButton img {
+
+            width: min(55vw, 320px);
+
+            height: auto;
+
+        }
+
+        .paper {
+
+            width: min(90vw, 550px);
+
+            background: #eddbb8;
+
+            color: #51212a;
+
+            padding: 35px;
+
+            margin: 25px auto;
+
+            font-size: 22px;
+
+            line-height: 1.6;
+
+            white-space: pre-line;
+
+            box-shadow: 0 10px 25px #00000040;
+
+            animation: paperAppear 0.8s ease both;
+
+        }
+
+        @keyframes paperAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(20px) scale(0.9);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0) scale(1);
+
+            }
+
+        }
+
+
+        /* =====================================
+           HEART PARTICLES
+        ===================================== */
+
+        .petal {
+
+            position: fixed;
+
+            top: -35px;
+
+            color: #d75669;
+
+            pointer-events: none;
+
+            z-index: 100;
+
+            animation: petalFall 5s linear forwards;
+
+        }
+
+        @keyframes petalFall {
+
+            to {
+
+                transform:
+                    translate(60px, 110vh)
+                    rotate(360deg);
+
+                opacity: 0;
+
+            }
+
+        }
+
+
+        /* =====================================
+           MOBILE RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            .page {
+
+                padding: 15px;
+
+            }
+
+            .opening-title {
+
+                font-size: 12vw;
+
+                margin-bottom: 30px;
+
+            }
+
+            .envelope {
+
+                width: 70vw;
+
+                max-width: 350px;
+
+            }
+
+            .opening-subtitle {
+
+                font-size: 32px;
+
+                margin-top: 25px;
+
+            }
+
+            #anniversary {
+
+                padding: 8px;
+
+            }
+
+            .anniv-stage {
+
+                width: 100%;
+
+                aspect-ratio: 16 / 9;
+
+            }
+
+            .anniv-surprise-btn {
+
+                font-size: 22px;
+
+                margin-top: 30px;
+
+            }
+
+            .surprise-grid {
+
+                grid-template-columns: 1fr 1fr;
+
+                gap: 30px 20px;
+
+            }
+
+            .object img {
+
+                height: 140px;
+
+            }
+
+            .gallery {
+
+                gap: 12px;
+
+            }
+
+            .gallery-photo {
+
+                width: 46%;
+
+                padding: 7px 7px 20px;
+
+            }
+
+            .clock {
+
+                gap: 12px;
+
+            }
+
+            .time-box {
+
+                min-width: 60px;
+
+            }
+
+            .paper {
+
+                padding: 22px;
+
+                font-size: 19px;
+
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+
+                animation: none !important;
+
+                transition: none !important;
+
+            }
+
+        }
+
+    
+.heart-photo{clip-path:none;filter:drop-shadow(0 7px 5px #0005) drop-shadow(0 13px 12px #0004)} .heart-photo img{display:block;clip-path:url(#heartClip)} .polaroid,.photo-strip{box-shadow:0 4px 6px #0004,0 12px 24px #0006,0 22px 35px #0002} #anniversary.active .anniv-note,#anniversary.active .heart-photo,#anniversary.active .left-bottom,#anniversary.active .photo-strip,#anniversary.active .anniv-flower,#anniversary.active .anniv-butterfly{animation:recoveredFade 1.5s ease-out both} @keyframes recoveredFade{from{opacity:0}to{opacity:1}} #menu .object{position:relative;isolation:isolate} #menu .object::before{content:open-quote;content:none} #menu .object::after{content:open-quote;font-size:0;position:absolute;top:-8%;left:-35%;width:170%;height:100%;z-index:-1;pointer-events:none;background:url(assets/golden-glow.png) center/100% 100% no-repeat;animation:surpriseFloat 4s ease-in-out infinite} #menu .object img{position:relative;z-index:1;scale:.8;animation:surpriseFloat 4s ease-in-out infinite} #menu .object:nth-child(2) img,#menu .object:nth-child(2)::after{animation-delay:-1s} #menu .object:nth-child(3) img,#menu .object:nth-child(3)::after{animation-delay:-2s} #menu .object:nth-child(4) img,#menu .object:nth-child(4)::after{animation-delay:-3s} #menu .object:nth-child(3)::after,#menu .object:nth-child(4)::after{width:210%;height:125%;left:-55%;top:-20%;background-image:url(assets/golden-glow.png),url(assets/golden-glow.png)} #menu .object:hover img,#menu .object:hover::after{animation-play-state:paused} @keyframes surpriseFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-12px,0)}} @media(prefers-reduced-motion:reduce){#menu .object img,#menu .object::after{animation:none!important}}
+#memories{min-height:100dvh;padding:65px 24px 25px} #memories>.eyebrow,#memories>h2,#memories>.classic-btn{display:none} .memory-collage{position:relative;width:min(90vw,1160px,140dvh);margin:auto} #memories .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,1vw,14px);width:100%;margin:0} #memories .gallery-photo{width:100%;padding:5% 5% 19%;background:#fffdf5;box-shadow:0 8px 18px #0006;transform:rotate(var(--tilt,-5deg));animation:memoryReveal .9s ease both;animation-delay:calc(var(--photo-index)*100ms)} #memories .gallery-photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover} #memories .gallery-photo:nth-child(1){--tilt:7deg}#memories .gallery-photo:nth-child(2){--tilt:-5deg}#memories .gallery-photo:nth-child(3){--tilt:4deg}#memories .gallery-photo:nth-child(4){--tilt:-9deg}#memories .gallery-photo:nth-child(5){--tilt:-8deg}#memories .gallery-photo:nth-child(6){--tilt:1deg}#memories .gallery-photo:nth-child(7){--tilt:-7deg}#memories .gallery-photo:nth-child(8){--tilt:5deg} .memory-sticker{position:absolute;width:12%;pointer-events:none;z-index:5;filter:drop-shadow(0 5px 5px #0004)} .sticker-1{top:39%;left:-4%;rotate:-18deg} .sticker-2{top:35%;left:19%;rotate:12deg} .sticker-3{top:40%;right:20%;rotate:8deg} .sticker-4{bottom:-3%;left:43%;rotate:-10deg} #memories.active .sticker-1{animation:stickerReveal 1.2s .2s ease-out both,memoryHeartbeat 3.2s 1.4s ease-in-out infinite} #memories.active .sticker-2{animation:stickerReveal 1.2s .4s ease-out both,memoryHeartFloat 4.5s 1.6s ease-in-out infinite} #memories.active .sticker-3{animation:stickerReveal 1.2s .6s ease-out both,memoryHeartbeat 3.8s 1.8s ease-in-out infinite} #memories.active .sticker-4{animation:stickerReveal 1.2s .8s ease-out both,memoryBowSway 4s 2s ease-in-out infinite} @keyframes stickerReveal{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:drop-shadow(0 5px 5px #0004)}} @keyframes memoryReveal{from{opacity:0}to{opacity:1}} @keyframes memoryHeartbeat{0%,100%{scale:1}35%{scale:1.09}55%{scale:1.02}70%{scale:1.06}} @keyframes memoryHeartFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px) rotate(-7deg)}} @keyframes memoryBowSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px) rotate(16deg)}} #memories>.back{position:absolute;top:18px;right:24px;margin:0;padding:9px 25px;border:1px solid #d9b976;border-radius:30px;background:#fff4de;color:#65030b;font-weight:600;text-decoration:none} @media(max-width:600px){#memories .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.memory-collage{width:88vw;margin:20px auto}.memory-sticker{width:18%}}
+
+#menu .eyebrow{display:none} #menu .menu-heading{margin-bottom:clamp(15px,3vh,35px)} #menu .menu-heading h2{font-family:Pinyon Script,cursive;font-size:clamp(42px,9vw,145px);font-weight:400;line-height:1.1} #menu .surprise-grid{width:min(92vw,1200px);gap:clamp(12px,3vw,45px)} #menu .object{gap:8px} #menu .object span{font-family:Pinyon Script,cursive;font-size:clamp(28px,4vw,58px);font-weight:400;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px} @media(max-width:600px){#menu .surprise-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 15px}#menu .object span{font-size:38px}}
+</style>
+
+<link rel="stylesheet" href="moment.css"><link rel="stylesheet" href="song.css"></head>
+
+<body>
+
+    <!-- HEART PHOTO CLIPPING -->
+
+    <svg width="0"
+        height="0"
+        style="position:absolute"
+        aria-hidden="true">
+
+        <defs>
+
+            <clipPath id="heartClip"
+                clipPathUnits="objectBoundingBox">
+
+                <path d="
+                    M 0.5,0.94
+                    C 0.43,0.88 0.04,0.61 0.025,0.34
+                    C 0.005,0.06 0.32,-0.05 0.5,0.22
+                    C 0.68,-0.05 0.995,0.06 0.975,0.34
+                    C 0.96,0.61 0.57,0.88 0.5,0.94
+                    Z
+                "/>
+
+            </clipPath>
+
+        </defs>
+
+    </svg>
+
+    <main>
+
+
+        <!-- ==================================
+             PAGE 1 - OPENING
+        =================================== -->
+
+        <section class="page active"
+            id="opening">
+
+            <h1 class="opening-title">
+
+                Press the Envelope
+
+            </h1>
+
+            <button class="envelope"
+                id="envelopeButton"
+                onclick="openEnvelope()"
+                aria-label="Buka amplop">
+
+                <img src="assets/envelope.png"
+                    alt="Love Envelope"
+                    draggable="false">
+
+            </button>
+
+            <button class="opening-subtitle"
+                onclick="openEnvelope()">
+
+                tap to lanjut
+
+            </button>
+
+        </section>
+
+
+        <!-- ==================================
+             PAGE 2 - ANNIVERSARY
+        =================================== -->
+
+        <section class="page"
+            id="anniversary">
+
+            <div class="anniv-stage">
+
+
+                <!-- CENTER ENVELOPE -->
+
+                <div class="anniv-envelope">
+
+                    <div class="envelope-back"></div>
+
+                    <div class="envelope-front"></div>
+
+                    <img class="envelope-seal"
+                        src="assets/wax-seal.png"
+                        alt="">
+
+                </div>
+
+
+                <!-- ANNIVERSARY LETTER -->
+
+                <div class="anniv-note">
+
+                    <h2>
+
+                        Happy
+                        <br>
+                        Anniversary
+
+                    </h2>
+
+                    <div class="anniv-date"
+                        id="annivDate">
+
+                        26-09-26
+
+                    </div>
+
+                </div>
+
+
+                <!-- LEFT HEART PHOTO -->
+
+                <div class="heart-photo">
+
+                    <img src="assets/photos/p1.jpg"
+                        alt="Our Memory"
+                        data-photo>
+
+                </div>
+
+
+                <!-- LEFT POLAROID -->
+
+                <div class="polaroid left-bottom">
+
+                    <img src="assets/photos/p2.jpg"
+                        alt="Our Memory"
+                        data-photo>
+
+                </div>
+
+
+                <!-- RIGHT PHOTO STRIP -->
+
+                <div class="photo-strip">
+
+                    <img src="assets/photos/p3.jpg"
+                        alt="Our Memory"
+                        data-photo>
+
+                    <img src="assets/photos/p4.jpg"
+                        alt="Our Memory"
+                        data-photo>
+
+                    <img src="assets/photos/p5.jpg"
+                        alt="Our Memory"
+                        data-photo>
+
+                </div>
+
+
+                <!-- RED ROSE -->
+
+                <img class="anniv-flower rose-main"
+                    src="assets/roses.png"
+                    alt="">
+
+
+                <!-- PINK ROSE -->
+
+                <img class="anniv-flower pink-left"
+                    src="assets/pink-rose.png"
+                    data-fallback="assets/roses.png"
+                    alt="">
+
+
+                <!-- PINK LILY -->
+
+                <img class="anniv-flower pink-right"
+                    src="assets/pink-lily.png"
+                    data-fallback="assets/roses.png"
+                    alt="">
+
+
+                <!-- WHITE FLOWER -->
+
+                <img class="anniv-flower white-right"
+                    src="assets/white-flowers.png"
+                    data-fallback="assets/floral-paper.png"
+                    alt="">
+
+
+                <!-- BUTTERFLY -->
+
+                <div class="anniv-butterfly">
+
+                    <img src="assets/butterfly.png"
+                        alt="">
+
+                </div>
+
+            </div>
+
+
+            <!-- SURPRISE BUTTON -->
+
+            <button class="anniv-surprise-btn"
+                onclick="go('menu')">
+
+                TAP FOR SURPRISE
+
+            </button>
+
+        </section>
+
+
+        <!-- ==================================
+             PAGE 3 - SURPRISE MENU
+        =================================== -->
+
+        <section class="page"
+            id="menu">
+
+            <div class="menu-heading">
+
+                <span class="eyebrow">
+
+                    Four Little Pieces of Us
+
+                </span>
+
+                <h2>
+
+                    Choose the Surprise
+
+                </h2>
+
+            </div>
+
+            <div class="surprise-grid">
+
+
+                <!-- CAMERA -->
+
+                <button class="object"
+                    onclick="go('memories')">
+
+                    <img src="assets/camera.png"
+                        alt="Camera">
+
+                    <span>Journey</span>
+
+                </button>
+
+
+                <!-- WATCH -->
+
+                <button class="object"
+                    onclick="go('time')">
+
+                    <img src="assets/pocket-watch.png"
+                        alt="Pocket Watch">
+
+                    <span>Moment</span>
+
+                </button>
+
+
+                <!-- MUSIC -->
+
+                <button class="object"
+                    onclick="go('music')">
+
+                    <img src="assets/vinyl.png"
+                        alt="Vinyl">
+
+                    <span>Playlist</span>
+
+                </button>
+
+
+                <!-- GIFT -->
+
+                <button class="object"
+                    onclick="go('opening')">
+
+                    <img src="assets/gift-box.png"
+                        alt="Gift">
+
+                    <span>Home</span>
+
+                </button>
+
+            </div>
+
+            <button class="back"
+                onclick="go('anniversary')">
+
+                ← Back
+
+            </button>
+
+        </section>
+
+
+        <!-- ==================================
+             PAGE 4 - MEMORIES
+        =================================== -->
+
+        <section class="page"
+            id="memories">
+
+            <span class="eyebrow">
+
+                Captured Forever
+
+            </span>
+
+            <h2>
+
+                Our Memories
+
+            </h2>
+
+            <div class="memory-collage"><div class="gallery" id="gallery"></div><img class="memory-sticker sticker-1" src="assets/wax-heart.png" alt=""><img class="memory-sticker sticker-2" src="assets/lace-heart.png" alt=""><img class="memory-sticker sticker-3" src="assets/wax-heart.png" alt=""><img class="memory-sticker sticker-4" src="assets/bow.png" alt=""></div>
+
+            <button class="classic-btn"
+                onclick="nextPhoto()">
+
+                Next Memories →
+
+            </button>
+
+            <button class="back"
+                onclick="go('menu')">
+
+                ← Menu
+
+            </button>
+
+        </section>
+
+
+        <!-- ==================================
+             PAGE 5 - OUR TIME
+        =================================== -->
+
+        <section class="page"
+            id="time">
+<div class="moment-stage"><article class="moment-paper"><h2 id="momentName">My Love</h2><p id="momentLetter"></p></article><div class="moment-frame"><img class="moment-photo" id="momentPhoto" alt="Our Memory"><img class="moment-gold-frame" src="assets/gold-frame.png" alt=""></div><img class="moment-rose-left" src="assets/roses.png" alt=""><img class="moment-rose-right" src="assets/roses.png" alt=""><img class="moment-camera" src="assets/camera.png" alt=""><button class="moment-player" onclick="toggleMomentMusic()"><img src="assets/vinyl.png" alt=""><span id="momentPlayLabel">Play Musik</span></button></div><button class="moment-back" onclick="go('menu')">&#8592; Back</button>
+
+            <span class="eyebrow">
+
+                Every Second With You
+
+            </span>
+
+            <h2>
+
+                Our Time
+
+            </h2>
+
+            <img class="watch-image"
+                src="assets/pocket-watch.png"
+                alt="Pocket Watch">
+
+            <div class="clock">
+
+
+                <div class="time-box">
+
+                    <strong id="days">00</strong>
+
+                    <span>Days</span>
+
+                </div>
+
+
+                <div class="time-box">
+
+                    <strong id="hours">00</strong>
+
+                    <span>Hours</span>
+
+                </div>
+
+
+                <div class="time-box">
+
+                    <strong id="minutes">00</strong>
+
+                    <span>Minutes</span>
+
+                </div>
+
+
+                <div class="time-box">
+
+                    <strong id="seconds">00</strong>
+
+                    <span>Seconds</span>
+
+                </div>
+
+            </div>
+
+            <p class="romantic-text">
+
+                And I would choose you again,
+                every single day.
+
+            </p>
+
+            <button class="back"
+                onclick="go('menu')">
+
+                ← Menu
+
+            </button>
+
+        </section>
+
+
+        <!-- ==================================
+             PAGE 6 - MUSIC
+        =================================== -->
+
+        <section class="page"
+            id="music">
+<div class="song-stage"><div class="song-video" id="songVideo"></div><div class="song-frame song-frame-one"><img class="song-photo" alt="Our Memory"><img class="song-border" src="assets/gold-frame.png" alt=""></div><div class="song-frame song-frame-two"><img class="song-photo" alt="Our Memory"><img class="song-border" src="assets/gold-frame.png" alt=""></div><div class="song-frame song-frame-three"><img class="song-photo" alt="Our Memory"><img class="song-border" src="assets/gold-frame.png" alt=""></div><img class="song-radio" src="assets/retro-radio.svg" alt=""><img class="song-tv" src="assets/retro-tv.png" alt=""><img class="song-neon" src="assets/neon-music.svg" alt=""></div><button class="song-back" onclick="go('menu')">&#8592; Back</button>
+
+            <span class="eyebrow">
+
+                The Soundtrack of Us
+
+            </span>
+
+            <h2>
+
+                Our Song
+
+            </h2>
+
+            <img class="vinyl-image"
+                id="vinylImage"
+                src="assets/vinyl.png"
+                alt="Vinyl Record">
+
+            <p class="song-title"
+                id="songTitle">
+
+            </p>
+
+            <audio id="audio"
+                controls
+                class="hidden">
+
+            </audio>
+
+            <p id="musicHint">
+
+                Musik belum ditambahkan.
+
+            </p>
+
+            <button class="back"
+                onclick="go('menu')">
+
+                ← Menu
+
+            </button>
+
+        </section>
+
+
+        <!-- ==================================
+             PAGE 7 - GIFT
+        =================================== -->
+
+        <section class="page"
+            id="gift">
+
+            <span class="eyebrow">
+
+                Something From My Heart
+
+            </span>
+
+            <h2>
+
+                A Gift For You
+
+            </h2>
+
+            <button class="object"
+                id="giftButton"
+                onclick="openGift()">
+
+                <img src="assets/gift-box.png"
+                    alt="Gift Box">
+
+                Tap to Unwrap
+
+            </button>
+
+            <div class="paper hidden"
+                id="letter">
+
+            </div>
+
+            <button class="back"
+                onclick="go('menu')">
+
+                ← Menu
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================
+         CONFIG FILE
+    ====================================== -->
+
+    <script src="config.js"></script>
+
+
+    <!-- ======================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script>
+
+
+        /* ==================================
+           DEFAULT CONFIG
+        =================================== */
+
+        const settings = {
+
+            recipient: "My Love",
+
+            since: "2025-09-26T00:00:00+07:00",
+
+            anniversaryDate: "26-09-26",
+
+            photos: [
+
+                "assets/photos/p1.jpg",
+                "assets/photos/p2.jpg",
+                "assets/photos/p3.jpg",
+                "assets/photos/p4.jpg",
+                "assets/photos/p5.jpg"
+
+            ],
+
+            music: "",
+
+            songTitle: "Our Favorite Song",
+
+            letter:
+
+                "To My Love,\n\n" +
+
+                "Terima kasih sudah hadir dalam hidupku. " +
+
+                "Terima kasih untuk setiap kenangan, " +
+
+                "setiap tawa, dan setiap waktu yang kita lalui bersama.\n\n" +
+
+                "I love you, today, tomorrow, and always.\n\n" +
+
+                "With Love ♡",
+
+            ...(typeof CONFIG !== "undefined" && CONFIG
+                ? CONFIG
+                : {})
+
+        };
+
+        if (!Array.isArray(settings.photos)) {
+            settings.photos = [];
+        }
+
+
+        /* ==================================
+           PAGE NAVIGATION
+        =================================== */
+
+        function go(id) {
+
+            const target = document.getElementById(id);
+
+            if (!target) return;
+
+            document.querySelectorAll(".page")
+                .forEach(page => {
+
+                    page.classList.toggle(
+                        "active",
+                        page.id === id
+                    );
+
+                });
+
+            window.scrollTo(0, 0);
+
+        }
+
+
+        /* ==================================
+           OPEN ENVELOPE
+        =================================== */
+
+        let envelopeOpened = false;
+
+        function openEnvelope() {
+
+            if (envelopeOpened) return;
+
+            envelopeOpened = true;
+
+            const envelope = document.getElementById(
+                "envelopeButton"
+            );
+
+            envelope.classList.add("opening-out");
+
+            const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            setTimeout(() => {
+
+                go("anniversary");
+
+                envelope.classList.remove(
+                    "opening-out"
+                );
+
+                envelopeOpened = false;
+
+            }, reducedMotion ? 0 : 650);
+
+        }
+
+
+        /* ==================================
+           ANNIVERSARY DATE
+        =================================== */
+
+        document.getElementById(
+            "annivDate"
+        ).textContent = settings.anniversaryDate;
+
+
+        /* ==================================
+           PHOTO PLACEHOLDER
+        =================================== */
+
+        const fallbackPhoto =
+
+            "data:image/svg+xml;charset=UTF-8," +
+
+            encodeURIComponent(`
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 300 400">
+
+                    <defs>
+
+                        <linearGradient id="bg"
+                            x1="0" y1="0"
+                            x2="1" y2="1">
+
+                            <stop offset="0%"
+                                stop-color="#d8b9aa"/>
+
+                            <stop offset="100%"
+                                stop-color="#87515a"/>
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <rect width="300"
+                        height="400"
+                        fill="url(#bg)"/>
+
+                    <text x="150"
+                        y="190"
+                        text-anchor="middle"
+                        font-size="65"
+                        fill="#fff4e6">
+
+                        ♡
+
+                    </text>
+
+                    <text x="150"
+                        y="240"
+                        text-anchor="middle"
+                        font-size="16"
+                        fill="#fff4e6"
+                        font-family="Georgia">
+
+                        Our Memory
+
+                    </text>
+
+                </svg>
+
+            `);
+
+
+        /* ANNIVERSARY PHOTOS */
+
+        document.querySelectorAll("[data-photo]")
+            .forEach((image, index) => {
+
+                image.onerror = function () {
+
+                    this.onerror = null;
+
+                    this.src = fallbackPhoto;
+
+                };
+
+                image.src = settings.photos[index]
+                    || fallbackPhoto;
+
+            });
+
+
+        /* FLOWER FALLBACK */
+
+        document.querySelectorAll("[data-fallback]")
+            .forEach(image => {
+
+                const useFallback = () => {
+
+                    image.onerror = null;
+
+                    image.src = image.dataset.fallback;
+
+                };
+
+                image.onerror = useFallback;
+
+                if (image.complete && !image.naturalWidth) {
+                    useFallback();
+                }
+
+            });
+
+
+        /* ==================================
+           PHOTO GALLERY
+        =================================== */
+
+        let photoOffset = 0;
+
+        function renderGallery() {
+
+            const gallery = document.getElementById(
+                "gallery"
+            );
+
+            gallery.replaceChildren();
+
+            for (let i = 0; i < 8; i++) {
+
+                const frame = document.createElement(
+                    "div"
+                );
+
+                frame.className = "gallery-photo";
+
+                const image = document.createElement(
+                    "img"
+                );
+
+                image.alt = "Our Memory";
+
+                image.onerror = function () {
+
+                    this.onerror = null;
+
+                    this.src = fallbackPhoto;
+
+                };
+
+                image.src = settings.photos.length
+
+                    ? settings.photos[
+                        (photoOffset + i)
+                        % settings.photos.length
+                    ]
+
+                    : fallbackPhoto;
+
+                const caption = document.createElement(
+                    "small"
+                );
+
+                caption.textContent = "Our Memories";
+
+                frame.style.setProperty("--photo-index",i); frame.append(image);
+
+                gallery.append(frame);
+
+            }
+
+        }
+
+        function nextPhoto() {
+
+            photoOffset += 8;
+
+            renderGallery();
+
+        }
+
+        renderGallery();
+
+
+        /* ==================================
+           RELATIONSHIP TIMER
+        =================================== */
+
+        function updateClock() {
+
+            const start = new Date(
+                settings.since
+            ).getTime();
+
+            if (!Number.isFinite(start)) return;
+
+            const elapsed = Math.max(
+
+                0,
+
+                Math.floor(
+                    (Date.now() - start) / 1000
+                )
+
+            );
+
+            const days = Math.floor(
+                elapsed / 86400
+            );
+
+            const hours = Math.floor(
+                elapsed % 86400 / 3600
+            );
+
+            const minutes = Math.floor(
+                elapsed % 3600 / 60
+            );
+
+            const seconds = elapsed % 60;
+
+            document.getElementById(
+                "days"
+            ).textContent = days;
+
+            document.getElementById(
+                "hours"
+            ).textContent = String(hours).padStart(2, "0");
+
+            document.getElementById(
+                "minutes"
+            ).textContent = String(minutes).padStart(2, "0");
+
+            document.getElementById(
+                "seconds"
+            ).textContent = String(seconds).padStart(2, "0");
+
+        }
+
+        updateClock();
+
+        setInterval(updateClock, 1000);
+
+
+        /* ==================================
+           MUSIC PLAYER
+        =================================== */
+
+        const audio = document.getElementById(
+            "audio"
+        );
+
+        const vinyl = document.getElementById(
+            "vinylImage"
+        );
+
+        document.getElementById(
+            "songTitle"
+        ).textContent = settings.songTitle;
+
+        if (settings.music) {
+
+            audio.src = settings.music;
+
+            audio.classList.remove("hidden");
+
+            document.getElementById(
+                "musicHint"
+            ).classList.add("hidden");
+
+        }
+
+        audio.addEventListener("play", () => {
+
+            vinyl.classList.add("playing");
+
+        });
+
+        audio.addEventListener("pause", () => {
+
+            vinyl.classList.remove("playing");
+
+        });
+
+        audio.addEventListener("ended", () => {
+
+            vinyl.classList.remove("playing");
+
+        });
+
+        audio.addEventListener("error", () => {
+
+            vinyl.classList.remove("playing");
+
+            const hint = document.getElementById(
+                "musicHint"
+            );
+
+            hint.textContent = "File musik tidak ditemukan.";
+
+            hint.classList.remove("hidden");
+
+        });
+
+
+        /* ==================================
+           OPEN GIFT
+        =================================== */
+
+        function openGift() {
+
+            document.getElementById(
+                "giftButton"
+            ).classList.add("hidden");
+
+            const letter = document.getElementById(
+                "letter"
+            );
+
+            letter.textContent = settings.letter;
+
+            letter.classList.remove("hidden");
+
+            celebrate();
+
+        }
+
+
+        /* ==================================
+           HEART PARTICLES
+        =================================== */
+
+        function celebrate() {
+
+            if (window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches) return;
+
+            for (let i = 0; i < 30; i++) {
+
+                const heart = document.createElement(
+                    "span"
+                );
+
+                heart.className = "petal";
+
+                heart.textContent = "♥";
+
+                heart.setAttribute(
+                    "aria-hidden",
+                    "true"
+                );
+
+                heart.style.left =
+                    Math.random() * 100 + "vw";
+
+                heart.style.fontSize =
+                    12 + Math.random() * 25 + "px";
+
+                heart.style.animationDelay =
+                    Math.random() * 2 + "s";
+
+                document.body.append(heart);
+
+                setTimeout(() => {
+
+                    heart.remove();
+
+                }, 7500);
+
+            }
+
+        }
+
+    </script>
+
+<script src="moment.js"></script><script src="song.js"></script></body>
+
+</html>
