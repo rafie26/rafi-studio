@@ -49,9 +49,12 @@ export async function previewGift(template: GiftTemplate, gift: GiftData) {
   } else {
     fields.push(
       ['Surat anniversary', content.letter, giftLimits.letter],
-      ['Surat moment', content.momentLetter, giftLimits.momentLetter],
+
       ['Judul lagu', content.songTitle, giftLimits.songTitle]
     );
+    if (content.momentLetter != null && typeof content.momentLetter !== 'string') {
+      return { error: 'Format pesan Moment tidak valid.', html: '' };
+    }
     const videoInput = content.videoUrl ?? content.youtubeId;
     if (videoInput !== undefined && videoInput !== null && typeof videoInput !== 'string') {
       return { error: 'Format link video tidak valid.', html: '' };

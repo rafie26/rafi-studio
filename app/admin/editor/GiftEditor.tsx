@@ -267,7 +267,14 @@ export default function GiftEditor({templates,ownerName,initialGift}:Props) {
             </> : <>
               <label className="editor-field"><span>Tanggal Anniversary</span><input type="date" value={date} onChange={e=>setDate(e.target.value)} /></label>
               <Field label="Surat Anniversary" value={content.letter} onChange={v=>updateContent('letter',v)} max={giftLimits.letter} multiline />
-              <Field label="Pesan Moment" value={content.momentLetter} onChange={v=>updateContent('momentLetter',v)} max={giftLimits.momentLetter} multiline />
+              <label className="editor-field">
+                <span className="field-heading">
+                  <span>Pesan Moment</span>
+                  <small>{Array.from(content.momentLetter).length.toLocaleString('id-ID')} karakter</small>
+                </span>
+                <textarea rows={8} value={content.momentLetter} onChange={e=>updateContent('momentLetter',e.target.value)} placeholder="Tulis pesan panjang untuk orang tersayang..." style={{resize:'vertical',minHeight:160}} />
+                <small style={{color:'#70839e'}}>Tanpa batas karakter. Pesan akan bergulir otomatis.</small>
+              </label>
               <Field label="Judul lagu" value={content.songTitle} onChange={v=>updateContent('songTitle',v)} max={giftLimits.songTitle} />
               <Field label="Link Video" value={content.videoUrl} onChange={v=>updateContent('videoUrl',v)} max={giftLimits.videoUrl} placeholder="Tempel link video di sini" />
               <p style={{fontSize:12,color:'#657c9b',lineHeight:1.6,margin:'-6px 0 16px'}}>Mendukung YouTube, Google Drive, Vimeo, MP4, dan WebM. Link lainnya akan ditampilkan sebagai tombol Tonton Video.</p>

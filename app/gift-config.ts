@@ -21,7 +21,7 @@ export const giftLimits = {
   diterima: 180,
   ditolak: 180,
   letter: 600,
-  momentLetter: 600,
+
   songTitle: 60,
   youtubeId: 11,
   videoUrl: 2048,
@@ -152,6 +152,6 @@ export function buildGiftConfig(template: GiftTemplate, gift: GiftData) {
     videoSource: resolveVideoSource(c.videoUrl ?? c.youtubeId),
     songTitle: field(c.songTitle,giftLimits.songTitle),
     letter,
-    momentLetter: field(c.momentLetter,giftLimits.momentLetter) || letter
+    momentLetter: typeof c.momentLetter === 'string' && c.momentLetter.trim() ? c.momentLetter : letter
   };
 }

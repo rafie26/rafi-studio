@@ -13,10 +13,16 @@ function startMoment() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { output.textContent = message; return; }
     const characters = Array.from(message);
     let index = 0;
+    const textNode = document.createTextNode('');
+    output.appendChild(textNode);
+    const batch = Math.max(1, Math.ceil(characters.length / 1800));
     function typeNext() {
         if (!document.getElementById('time').classList.contains('active')) return;
-        output.textContent = characters.slice(0, ++index).join('');
-        output.scrollTop = output.scrollHeight;
+        const nearBottom = output.scrollHeight - output.scrollTop - output.clientHeight < 24;
+        const end = Math.min(index + batch, characters.length);
+        textNode.appendData(characters.slice(index, end).join(''));
+        index = end;
+        if (nearBottom) output.scrollTop = output.scrollHeight;
         if (index < characters.length) momentTyping = setTimeout(typeNext, 28);
     }
     momentTyping = setTimeout(typeNext, 900);
